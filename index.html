@@ -1,0 +1,598 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f2e9">
+  <meta name="description" content="Afritech is a social media agency helping ambitious African brands grow with strategy, creative content, and campaigns that move people.">
+  <title>Afritech — Make your brand impossible to scroll past</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #18251e;
+      --muted: #68746a;
+      --paper: #f4f2e9;
+      --white: #fffefa;
+      --green: #b8f05b;
+      --deep: #183c2c;
+      --line: #dfe3d8;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "DM Sans", Arial, sans-serif;
+      --display: "Manrope", Arial, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font: inherit; }
+    .wrap { width: min(1160px, calc(100% - 48px)); margin-inline: auto; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--deep);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+    .eyebrow::before {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #79ae34;
+      content: "";
+    }
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 11px;
+      min-height: 52px;
+      padding: 0 22px;
+      border: 1px solid var(--ink);
+      border-radius: 999px;
+      background: var(--ink);
+      color: white;
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .2s ease, background .2s ease;
+    }
+    .button:hover { transform: translateY(-2px); background: #294737; }
+    .button svg { width: 15px; height: 15px; }
+
+    header { padding: 22px 0; }
+    .nav { display: flex; align-items: center; justify-content: space-between; }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--display);
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: -.06em;
+    }
+    .brand-mark {
+      display: grid;
+      width: 31px;
+      height: 31px;
+      place-items: center;
+      border-radius: 10px 10px 10px 3px;
+      background: var(--green);
+      color: var(--deep);
+      font-size: 15px;
+      letter-spacing: -.08em;
+    }
+    .nav-links { display: flex; align-items: center; gap: 33px; }
+    .nav-links a:not(.button) { color: #46534a; font-size: 12px; font-weight: 600; }
+    .nav-links a:not(.button):hover { color: #111; }
+    .nav .button { min-height: 43px; padding: 0 18px; font-size: 12px; }
+    .menu-toggle { display: none; }
+
+    .hero { padding: 65px 0 88px; }
+    .hero-grid { display: grid; grid-template-columns: 1.03fr .97fr; align-items: center; gap: 65px; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 620px;
+      margin: 19px 0 21px;
+      font-family: var(--display);
+      font-size: clamp(48px, 6.3vw, 78px);
+      font-weight: 600;
+      letter-spacing: -.075em;
+      line-height: .99;
+    }
+    h1 em { color: #50812f; font-family: var(--serif); font-weight: 400; }
+    .hero-copy { max-width: 450px; margin-bottom: 28px; color: var(--muted); font-size: 15px; line-height: 1.8; }
+    .hero-actions { display: flex; align-items: center; gap: 21px; }
+    .text-link { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700; }
+    .text-link span { font-size: 17px; transition: transform .2s ease; }
+    .text-link:hover span { transform: translateX(4px); }
+    .social-proof { display: flex; align-items: center; gap: 13px; margin-top: 37px; }
+    .avatars { display: flex; padding-left: 4px; }
+    .avatar {
+      display: grid;
+      width: 30px;
+      height: 30px;
+      margin-left: -4px;
+      place-items: center;
+      border: 2px solid var(--paper);
+      border-radius: 50%;
+      background: #dfaa84;
+      color: #493425;
+      font-size: 9px;
+      font-weight: 800;
+    }
+    .avatar:nth-child(2) { background: #a7bd91; }
+    .avatar:nth-child(3) { background: #e8c46c; }
+    .avatar:nth-child(4) { background: #a6b7c5; }
+    .proof-copy { color: var(--muted); font-size: 10px; line-height: 1.5; }
+    .proof-copy strong { display: block; color: var(--ink); font-size: 11px; }
+
+    .hero-art {
+      position: relative;
+      min-height: 485px;
+      overflow: hidden;
+      border-radius: 9px 135px 9px 9px;
+      background: #d3e0c7;
+    }
+    .hero-art::before {
+      position: absolute;
+      top: -65px;
+      right: -31px;
+      width: 270px;
+      height: 270px;
+      border: 1px solid rgb(24 60 44 / 18%);
+      border-radius: 50%;
+      content: "";
+    }
+    .hero-art::after {
+      position: absolute;
+      right: 5%;
+      bottom: -175px;
+      width: 460px;
+      height: 460px;
+      border: 1px solid rgb(24 60 44 / 16%);
+      border-radius: 50%;
+      content: "";
+    }
+    .art-orb {
+      position: absolute;
+      top: 49px;
+      right: 59px;
+      width: 121px;
+      height: 121px;
+      border-radius: 50%;
+      background: #f3c95f;
+      box-shadow: 0 0 0 22px rgb(243 201 95 / 18%);
+    }
+    .art-caption {
+      position: absolute;
+      top: 37px;
+      left: 32px;
+      z-index: 1;
+      color: #415a42;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: .11em;
+      text-transform: uppercase;
+    }
+    .phone {
+      position: absolute;
+      z-index: 2;
+      top: 82px;
+      left: 50%;
+      width: 218px;
+      padding: 9px;
+      transform: translateX(-50%) rotate(-5deg);
+      border: 1px solid #33463a;
+      border-radius: 30px;
+      background: #f8f7f0;
+      box-shadow: 0 25px 50px rgb(24 37 30 / 22%);
+    }
+    .phone-screen { overflow: hidden; border-radius: 22px; background: #f6f3e8; }
+    .phone-top { display: flex; align-items: center; justify-content: space-between; padding: 12px 12px 10px; font-size: 8px; font-weight: 700; }
+    .phone-brand { display: flex; align-items: center; gap: 5px; }
+    .phone-brand i { width: 15px; height: 15px; border-radius: 5px 5px 5px 1px; background: var(--green); }
+    .post-image {
+      position: relative;
+      display: grid;
+      height: 204px;
+      overflow: hidden;
+      place-items: center;
+      background: linear-gradient(145deg, #dfb88e, #d27f56 55%, #7c493f);
+    }
+    .post-image::before, .post-image::after {
+      position: absolute;
+      width: 144px;
+      height: 190px;
+      border-radius: 100px 100px 8px 8px;
+      background: #183c2c;
+      content: "";
+      transform: rotate(30deg);
+    }
+    .post-image::before { bottom: -86px; left: -39px; background: #e7be68; }
+    .post-image::after { right: -38px; bottom: -62px; background: #294d36; }
+    .post-stamp {
+      z-index: 1;
+      display: grid;
+      width: 105px;
+      height: 105px;
+      place-items: center;
+      border: 1px solid rgb(255 255 255 / 75%);
+      border-radius: 50%;
+      color: white;
+      font-family: var(--serif);
+      font-size: 14px;
+      line-height: 1.15;
+      text-align: center;
+      transform: rotate(-8deg);
+    }
+    .post-meta { display: flex; justify-content: space-between; padding: 11px 12px 12px; font-size: 8px; }
+    .post-meta strong { font-size: 9px; }
+    .post-dots { color: #d56542; letter-spacing: 2px; }
+    .floating-card {
+      position: absolute;
+      z-index: 3;
+      right: 16px;
+      bottom: 45px;
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      padding: 13px 15px;
+      border: 1px solid rgb(24 37 30 / 7%);
+      border-radius: 10px;
+      background: var(--white);
+      box-shadow: 0 12px 30px rgb(24 37 30 / 10%);
+    }
+    .chart-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 50%; background: #ebf4d9; color: #49762f; }
+    .chart-icon svg { width: 17px; height: 17px; }
+    .floating-card small { display: block; color: var(--muted); font-size: 9px; }
+    .floating-card strong { font-family: var(--display); font-size: 16px; letter-spacing: -.04em; }
+    .art-note {
+      position: absolute;
+      z-index: 2;
+      bottom: 24px;
+      left: 28px;
+      max-width: 118px;
+      color: #425744;
+      font-family: var(--serif);
+      font-size: 17px;
+      font-style: italic;
+      line-height: 1.15;
+      transform: rotate(-5deg);
+    }
+    .art-note::after { display: block; width: 65px; height: 1px; margin-top: 9px; background: #425744; content: ""; transform: rotate(-9deg); }
+
+    .trust { padding: 24px 0 60px; border-top: 1px solid var(--line); }
+    .trust-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .trust-label { max-width: 155px; color: var(--muted); font-size: 10px; line-height: 1.6; }
+    .trust-name { color: #667268; font-family: var(--display); font-size: 14px; font-weight: 800; letter-spacing: -.06em; opacity: .75; }
+    .trust-name:nth-of-type(3) { font-family: var(--serif); font-size: 17px; font-style: italic; }
+
+    .section { padding: 97px 0; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 35px; margin-bottom: 38px; }
+    h2 { max-width: 600px; margin: 13px 0 0; font-family: var(--display); font-size: clamp(36px, 4.5vw, 55px); font-weight: 600; letter-spacing: -.07em; line-height: 1.05; }
+    .section-intro { max-width: 320px; margin: 0 0 4px; color: var(--muted); font-size: 13px; line-height: 1.75; }
+    .services { background: var(--white); }
+    .service-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .service-card { min-height: 250px; padding: 25px; border: 1px solid #ebeee7; border-radius: 7px; }
+    .service-number { color: #769958; font-size: 10px; font-weight: 700; }
+    .service-icon { display: grid; width: 43px; height: 43px; margin: 24px 0 18px; place-items: center; border-radius: 50%; background: #edf4e2; color: #426932; }
+    .service-icon svg { width: 20px; height: 20px; }
+    .service-card h3 { margin-bottom: 9px; font-family: var(--display); font-size: 17px; letter-spacing: -.04em; }
+    .service-card p { max-width: 270px; margin-bottom: 0; color: var(--muted); font-size: 11px; line-height: 1.7; }
+
+    .work-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .work-card { overflow: hidden; border-radius: 8px; background: var(--white); }
+    .work-visual { position: relative; display: grid; min-height: 285px; overflow: hidden; place-items: center; }
+    .work-card:first-child .work-visual { background: #e9c6a0; }
+    .work-card:last-child .work-visual { background: #c7d7bd; }
+    .work-visual::before { position: absolute; width: 220px; height: 220px; border: 1px solid rgb(24 37 30 / 22%); border-radius: 50%; content: ""; }
+    .work-visual::after { position: absolute; width: 275px; height: 275px; border: 1px solid rgb(24 37 30 / 15%); border-radius: 50%; content: ""; }
+    .work-label {
+      position: relative;
+      z-index: 1;
+      width: 160px;
+      min-height: 185px;
+      padding: 20px 17px;
+      box-shadow: 0 16px 25px rgb(24 37 30 / 17%);
+      color: white;
+      font-family: var(--display);
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -.07em;
+      line-height: 1;
+      transform: rotate(-5deg);
+    }
+    .work-card:first-child .work-label { display: flex; align-items: end; background: linear-gradient(145deg, #b95439, #823b2c); }
+    .work-card:last-child .work-label { display: flex; align-items: center; justify-content: center; border-radius: 90px 90px 8px 8px; background: linear-gradient(145deg, #f3ce62, #d48b44); color: #23432e; text-align: center; transform: rotate(5deg); }
+    .work-label small { display: block; margin-bottom: 9px; font-family: var(--sans); font-size: 7px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; }
+    .work-info { display: flex; align-items: center; justify-content: space-between; padding: 20px 21px; }
+    .work-info h3 { margin: 0 0 5px; font-family: var(--display); font-size: 16px; letter-spacing: -.04em; }
+    .work-info p { margin: 0; color: var(--muted); font-size: 10px; }
+    .work-result { color: #466e34; font-family: var(--display); font-size: 13px; font-weight: 800; text-align: right; }
+    .work-result small { display: block; margin-top: 4px; color: var(--muted); font-family: var(--sans); font-size: 9px; font-weight: 500; }
+
+    .approach { background: var(--deep); color: white; }
+    .approach .eyebrow { color: var(--green); }
+    .approach .eyebrow::before { background: var(--green); }
+    .approach h2 { max-width: 500px; }
+    .approach .section-intro { color: #c1cec2; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 47px; border-top: 1px solid rgb(255 255 255 / 19%); }
+    .step { padding: 23px 24px 0 0; }
+    .step + .step { padding-left: 24px; border-left: 1px solid rgb(255 255 255 / 19%); }
+    .step-number { color: var(--green); font-size: 10px; font-weight: 700; }
+    .step h3 { margin: 27px 0 10px; font-family: var(--display); font-size: 20px; letter-spacing: -.05em; }
+    .step p { max-width: 260px; margin-bottom: 0; color: #bdcabe; font-size: 11px; line-height: 1.75; }
+
+    .contact { padding: 93px 0; }
+    .contact-panel {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 25px;
+      overflow: hidden;
+      padding: 52px 58px;
+      border-radius: 8px;
+      background: var(--green);
+    }
+    .contact-panel::after { position: absolute; top: -117px; right: 190px; width: 310px; height: 310px; border: 1px solid rgb(24 60 44 / 15%); border-radius: 50%; content: ""; }
+    .contact-panel h2 { position: relative; z-index: 1; max-width: 520px; margin-top: 12px; font-size: clamp(35px, 4vw, 50px); }
+    .contact-panel p { position: relative; z-index: 1; max-width: 390px; margin: 13px 0 0; color: #40583a; font-size: 12px; line-height: 1.7; }
+    .contact-panel .button { position: relative; z-index: 1; flex: 0 0 auto; border-color: var(--deep); background: var(--deep); }
+    .contact-panel .button:hover { background: #294d36; }
+    footer { padding: 26px 0; border-top: 1px solid var(--line); }
+    .footer-row { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+    .footer-note, .footer-email { color: var(--muted); font-size: 10px; }
+    .footer-email { color: var(--ink); font-weight: 700; }
+    :focus-visible { outline: 3px solid #779f45; outline-offset: 4px; }
+
+    @media (max-width: 800px) {
+      .hero { padding: 48px 0 68px; }
+      .hero-grid { grid-template-columns: 1fr .9fr; gap: 25px; }
+      .hero-art { min-height: 430px; }
+      .phone { width: 195px; }
+      .post-image { height: 180px; }
+      .floating-card { right: 9px; bottom: 32px; padding: 10px; }
+      .trust-row { flex-wrap: wrap; justify-content: center; }
+      .trust-label { flex-basis: 100%; max-width: none; text-align: center; }
+      .trust-name { margin: 4px 9px; }
+      .section { padding: 75px 0; }
+      .contact-panel { padding: 42px 35px; }
+    }
+    @media (max-width: 620px) {
+      .wrap { width: min(100% - 36px, 460px); }
+      header { padding: 16px 0; }
+      .menu-toggle {
+        display: grid;
+        width: 42px;
+        height: 42px;
+        place-items: center;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: transparent;
+        color: var(--ink);
+        cursor: pointer;
+      }
+      .menu-toggle svg { width: 18px; height: 18px; }
+      .nav-links {
+        position: absolute;
+        z-index: 10;
+        top: 69px;
+        right: 18px;
+        left: 18px;
+        display: none;
+        align-items: stretch;
+        gap: 0;
+        padding: 9px 16px 16px;
+        border: 1px solid var(--line);
+        border-radius: 9px;
+        background: var(--white);
+        box-shadow: 0 15px 35px rgb(24 37 30 / 10%);
+      }
+      .nav-links.is-open { display: flex; flex-direction: column; }
+      .nav-links a:not(.button) { padding: 13px 0; border-bottom: 1px solid #edf0e9; }
+      .nav-links .button { margin-top: 12px; }
+      .hero { padding: 45px 0 48px; }
+      .hero-grid { grid-template-columns: 1fr; gap: 38px; }
+      h1 { max-width: 430px; font-size: clamp(50px, 14vw, 72px); }
+      .hero-copy { font-size: 14px; }
+      .hero-art { min-height: 440px; }
+      .phone { width: 205px; }
+      .post-image { height: 190px; }
+      .trust { padding: 21px 0 44px; }
+      .trust-name { font-size: 12px; }
+      .section { padding: 67px 0; }
+      .section-heading { display: block; margin-bottom: 28px; }
+      .section-intro { margin-top: 15px; }
+      .service-grid, .work-grid { grid-template-columns: 1fr; }
+      .service-card { min-height: 0; padding: 22px; }
+      .service-icon { margin: 17px 0 15px; }
+      .work-visual { min-height: 245px; }
+      .steps { grid-template-columns: 1fr; margin-top: 34px; }
+      .step, .step + .step { padding: 21px 0; border-left: 0; border-bottom: 1px solid rgb(255 255 255 / 19%); }
+      .step h3 { margin: 15px 0 8px; }
+      .contact { padding: 63px 0; }
+      .contact-panel { align-items: flex-start; flex-direction: column; padding: 35px 26px; }
+      .contact-panel::after { right: -120px; }
+      .contact-panel .button { margin-top: 3px; }
+      .footer-row { align-items: flex-start; flex-direction: column; gap: 11px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition-duration: .01ms !important; animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="nav wrap" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="Afritech home"><span class="brand-mark">a.</span>afritech</a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="nav-links">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <div class="nav-links" id="nav-links">
+        <a href="#services">What we do</a>
+        <a href="#work">Our work</a>
+        <a href="#approach">Our approach</a>
+        <a class="button" href="#contact">Let’s talk <span aria-hidden="true">↗</span></a>
+      </div>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid wrap">
+        <div>
+          <span class="eyebrow">Social-first. Africa-focused.</span>
+          <h1>Make your brand impossible to <em>scroll past.</em></h1>
+          <p class="hero-copy">We turn bold African businesses into the brands people follow, share, and remember — with thoughtful strategy and content that feels like you.</p>
+          <div class="hero-actions">
+            <a class="button" href="#contact">Let’s grow together <span aria-hidden="true">↗</span></a>
+            <a class="text-link" href="#work">See what we do <span aria-hidden="true">→</span></a>
+          </div>
+          <div class="social-proof" aria-label="A creative team ready to work with you">
+            <div class="avatars" aria-hidden="true"><span class="avatar">A</span><span class="avatar">F</span><span class="avatar">T</span><span class="avatar">+</span></div>
+            <div class="proof-copy"><strong>Good people. Big ideas.</strong>One scroll-stopping post at a time.</div>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="A creative social media campaign concept">
+          <span class="art-caption">A little more you. A lot more impact.</span>
+          <span class="art-orb" aria-hidden="true"></span>
+          <div class="phone" aria-hidden="true">
+            <div class="phone-screen">
+              <div class="phone-top"><span class="phone-brand"><i></i>afritech.studio</span><span>•••</span></div>
+              <div class="post-image"><div class="post-stamp">Good things<br>are growing.</div></div>
+              <div class="post-meta"><span><strong>Rooted here.</strong><br>Made for everywhere.</span><span class="post-dots">● ● ●</span></div>
+            </div>
+          </div>
+          <div class="art-note" aria-hidden="true">Culture in every detail</div>
+          <div class="floating-card">
+            <span class="chart-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l5-5 4 3 7-8M15 7h5v5"/></svg></span>
+            <span><small>Made to move</small><strong>Good growth.</strong></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust" aria-label="Our focus">
+      <div class="trust-row wrap">
+        <p class="trust-label">Built for brands shaping what’s next.</p>
+        <span class="trust-name">Culture &amp; community</span>
+        <span class="trust-name">Made in Africa</span>
+        <span class="trust-name">Digital by nature</span>
+        <span class="trust-name">Growth with meaning</span>
+      </div>
+    </section>
+
+    <section class="section services" id="services">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><span class="eyebrow">What we do</span><h2>Good content is just the beginning.</h2></div>
+          <p class="section-intro">From the first big idea to the post that takes off, we bring the pieces together to make your socials work harder.</p>
+        </div>
+        <div class="service-grid">
+          <article class="service-card">
+            <span class="service-number">01 / FIND YOUR VOICE</span>
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M12 3v2m0 14v2M3 12h2m14 0h2M5.64 5.64l1.42 1.42m9.88 9.88 1.42 1.42m0-12.72-1.42 1.42m-9.88 9.88-1.42 1.42"/><circle cx="12" cy="12" r="5"/></svg></span>
+            <h3>Social strategy</h3><p>A clear point of view, a plan that fits your goals, and a brand voice your people recognise.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">02 / MAKE IT MATTER</span>
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.5"/><path d="m20 15-5-5L5 20"/></svg></span>
+            <h3>Content &amp; creative</h3><p>Thumb-stopping visuals, captions with character, and ideas worth passing along.</p>
+          </article>
+          <article class="service-card">
+            <span class="service-number">03 / BUILD THE BUZZ</span>
+            <span class="service-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M4 18V9m5 9V5m5 13v-6m5 6V3"/></svg></span>
+            <h3>Campaigns &amp; growth</h3><p>Smart campaigns and community-first thinking that turn attention into action.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><span class="eyebrow">Made to make moves</span><h2>Stories with a little more soul.</h2></div>
+          <p class="section-intro">Every brand has something worth saying. We find the angle that makes people stop and listen.</p>
+        </div>
+        <div class="work-grid">
+          <article class="work-card">
+            <div class="work-visual" aria-label="Concept creative for a food brand">
+              <div class="work-label"><span><small>Fresh from home</small>Good food.<br>Good mood.</span></div>
+            </div>
+            <div class="work-info"><div><h3>Everyday, reimagined.</h3><p>Brand storytelling · Food &amp; culture</p></div><div class="work-result">Made with care<small>Creative concept</small></div></div>
+          </article>
+          <article class="work-card">
+            <div class="work-visual" aria-label="Concept creative for a lifestyle brand">
+              <div class="work-label"><span><small>Made to bloom</small>Rooted in<br>good things.</span></div>
+            </div>
+            <div class="work-info"><div><h3>Rooted in what’s next.</h3><p>Social direction · Lifestyle</p></div><div class="work-result">Made to grow<small>Creative concept</small></div></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section approach" id="approach">
+      <div class="wrap">
+        <div class="section-heading">
+          <div><span class="eyebrow">The Afritech way</span><h2>Clear thinking. Good energy. Real momentum.</h2></div>
+          <p class="section-intro">No guesswork, no one-size-fits-all playbook. Just a thoughtful process that starts with your brand.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><span class="step-number">01 / LISTEN</span><h3>Get to know you</h3><p>We learn what makes your business tick, who you want to reach, and where you want to go.</p></article>
+          <article class="step"><span class="step-number">02 / MAKE A PLAN</span><h3>Find your next move</h3><p>Together, we shape a practical strategy and creative direction made for your audience.</p></article>
+          <article class="step"><span class="step-number">03 / MAKE IT HAPPEN</span><h3>Grow with intention</h3><p>We create, share, learn, and keep making your brand’s online presence better.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contact">
+      <div class="contact-panel wrap">
+        <div><span class="eyebrow">Your next chapter starts here</span><h2>Got a good thing going? Let’s make it bigger.</h2><p>Tell us what you’re building. We’ll bring the ideas, the strategy, and a fresh perspective.</p></div>
+        <a class="button" href="mailto:ausiddinyusuf@gmail.com?subject=Let%27s%20grow%20with%20Afritech">Start a conversation <span aria-hidden="true">↗</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-row wrap">
+      <a class="brand" href="#top"><span class="brand-mark">a.</span>afritech</a>
+      <span class="footer-note">Social-first. Africa-focused. Always growing.</span>
+      <a class="footer-email" href="mailto:ausiddinyusuf@gmail.com">ausiddinyusuf@gmail.com</a>
+    </div>
+  </footer>
+  <script>
+    const menuToggle = document.querySelector(".menu-toggle");
+    const navLinks = document.querySelector("#nav-links");
+
+    menuToggle.addEventListener("click", () => {
+      const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+      menuToggle.setAttribute("aria-expanded", String(!isOpen));
+      menuToggle.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+      navLinks.classList.toggle("is-open", !isOpen);
+    });
+
+    navLinks.addEventListener("click", (event) => {
+      if (event.target.closest("a")) {
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+        navLinks.classList.remove("is-open");
+      }
+    });
+  </script>
+</body>
+</html>
