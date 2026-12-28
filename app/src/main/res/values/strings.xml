@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">Afritech</string>
+    <string name="connection_error_title">Can’t connect right now</string>
+    <string name="connection_error_message">Check your connection and try loading Afritech again.</string>
+    <string name="retry">Try again</string>
+    <string name="no_app_for_link">No app is available to open this link.</string>
+</resources>

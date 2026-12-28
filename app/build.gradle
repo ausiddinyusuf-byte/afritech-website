@@ -1,0 +1,16 @@
+plugins {
+    id "com.android.application"
+}
+
+android {
+    namespace "com.ausiddinyusufbyte.afritech"
+    compileSdk 36
+
+    defaultConfig {
+        applicationId "com.ausiddinyusufbyte.afritech"
+        minSdk 24
+        targetSdk 36
+        versionCode 1
+        versionName "1.0"
+    }
+}
